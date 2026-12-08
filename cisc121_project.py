@@ -29,8 +29,7 @@ def calculate_score(applicant):
         "final_score": final_score
     }
 
-
-# Each item in trace is a snapshot of one Merge Sort operation.
+#Creates snapsshots of each Merge Sort operation
 def merge(left, right, trace):
     result = []
     i = 0
@@ -40,7 +39,6 @@ def merge(left, right, trace):
         left_item = left[i]
         right_item = right[j]
 
-        # >= keeps Merge Sort stable when scores are equal.
         if left_item["final_score"] >= right_item["final_score"]:
             winner = left_item
             winner_side = "left"
@@ -65,7 +63,7 @@ def merge(left, right, trace):
             )
         })
 
-    # Append any remaining items. Record each append for the slider.
+    #Explain and append the applicant 
     while i < len(left):
         winner = left[i]
         result.append(winner)
@@ -94,6 +92,7 @@ def merge(left, right, trace):
 
     return result
 
+#Merge Sort Algorithm
 def merge_sort(applicants, trace):
     """Sort applicants by final score, highest first."""
     if len(applicants) <= 1:
@@ -105,21 +104,21 @@ def merge_sort(applicants, trace):
 
     return merge(left, right, trace)
 
-
+#Handle input errors
 def is_integer(value):
     try:
         return float(value).is_integer()
     except (TypeError, ValueError):
         return False
 
-
+#Create the table of data
 def applicant_table_data(applicants):
     return [
         [a["name"], a["gpa"], a["essay_score"], a["volunteer_hours"]]
         for a in applicants
     ]
 
-
+#Add the applicant
 def add_applicant(name, gpa, essay, hours, applicants):
     applicants = list(applicants or [])
     name = (name or "").strip()
@@ -295,7 +294,7 @@ def clear_all():
         "The sorting process will appear here."
     )
 
-
+#Create the page of the website
 with gr.Blocks(title="Scholarship Shortlist") as demo:
     gr.Markdown(
         """
@@ -408,7 +407,7 @@ Rank scholarship applicants using **stable Merge Sort**.
         outputs=[trace_state, sort_status]
     )
 
-
+#Launch demo
 demo.launch(
       server_name="0.0.0.0",
       server_port=int(os.environ.get("PORT", 7860))
