@@ -23,6 +23,9 @@ However, memory addresses and the tree diagram of Merge Sort will not be display
 
 The output region will have the Top N scholarship candidates and the full ranking of all applicants, including their corresponding score breakdowns.
 
+**FlowChart**
+IMG_1336.jpeg
+
 ## Steps to Run
 
 1. Download or clone the GitHub repository.
