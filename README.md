@@ -41,9 +41,7 @@ One specific edge case is the inputs of duplicated entries, but with different c
 implemented the casefold function, rather than lower function as special characters will also be flagged when trying to be put into the entry. However, if there are people with the same name and different scores, then this will cause the algorithm to discard the 
 applicant. This is fixed using a last name addition to deal with this situation.
 Other edge cases that I tested are value errors in the specific entries, which worked as intended. 
-BoundaryErrors.webm
-LastNameAddition.webm
-NameFlaw.webm
+BoundaryErrors.webm, LastNameAddition.webm, NameFlaw.webm
 
 
 ## Render Link
