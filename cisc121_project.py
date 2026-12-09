@@ -119,23 +119,31 @@ def applicant_table_data(applicants):
     ]
 
 #Add the applicant
-def add_applicant(name, gpa, essay, hours, applicants):
+def add_applicant(first_name, last_name, gpa, essay, hours, applicants):
     applicants = list(applicants or [])
-    name = (name or "").strip()
+    first_name = (first_name or "").strip()
+    last_name = (last_name or "").strip()
+    name = f"{first_name} {last_name}"
 
-    if not name:
-        message = "Name cannot be empty."
+    if not first_name or not last_name:
+        message = "First name and last name cannot be empty."
     elif gpa is None or not 0 <= gpa <= MAX_GPA:
         message = "GPA must be between 0 and 4.3."
     elif essay is None or not is_integer(essay) or not 0 <= essay <= 100:
         message = "Essay score must be an integer from 0 to 100."
     elif hours is None or not is_integer(hours) or hours <= 0:
         message = "Volunteer hours must be a positive, nonzero integer."
-    elif any(a["name"].casefold() == name.casefold() for a in applicants):
+    elif any(
+        a["first_name"].casefold() == first_name.casefold()
+        and a["last_name"].casefold() == last_name.casefold()
+        for a in applicants
+    ):
         message = "An applicant with that name already exists."
     else:
         applicants.append({
             "name": name,
+            "first_name": first_name,
+            "last_name": last_name,
             "gpa": float(gpa),
             "essay_score": int(essay),
             "volunteer_hours": int(hours)
@@ -146,7 +154,8 @@ def add_applicant(name, gpa, essay, hours, applicants):
     return (
         applicants,
         message,
-        "" if message.startswith("Added") else name,
+        "" if message.startswith("Added") else first_name,
+        "" if message.startswith("Added") else last_name,
         None if message.startswith("Added") else gpa,
         None if message.startswith("Added") else essay,
         None if message.startswith("Added") else hours,
@@ -315,7 +324,8 @@ Rank scholarship applicants using **stable Merge Sort**.
 
     gr.Markdown("## 1. Enter applicants")
     with gr.Row():
-        name_input = gr.Textbox(label="Applicant name")
+        first_name_input = gr.Textbox(label="First name")
+        last_name_input = gr.Textbox(label="Last name")
         gpa_input = gr.Number(label="GPA (0–4.3)", minimum=0, maximum=4.3)
     with gr.Row():
         essay_input = gr.Number(label="Essay score (integer, 0–100)", minimum=0, maximum=100, precision=0)
@@ -327,7 +337,7 @@ Rank scholarship applicants using **stable Merge Sort**.
 
     input_status = gr.Markdown("Waiting for applicant input.")
     applicant_table = gr.Dataframe(
-        headers=["Name", "GPA", "Essay score", "Volunteer hours"],
+        headers=["Full name", "GPA", "Essay score", "Volunteer hours"],
         interactive=False,
         label="Applicants"
     )
@@ -360,7 +370,7 @@ Rank scholarship applicants using **stable Merge Sort**.
     gr.Markdown("## 4. Full ranking and score breakdown")
     full_table = gr.Dataframe(
         headers=[
-            "Rank", "Name", "GPA", "Normalized GPA",
+            "Rank", "Full name", "GPA", "Normalized GPA",
             "Essay score", "Volunteer hours",
             "Normalized volunteer score", "Final score"
         ],
@@ -369,10 +379,10 @@ Rank scholarship applicants using **stable Merge Sort**.
 
     add_button.click(
         fn=add_applicant,
-        inputs=[name_input, gpa_input, essay_input, hours_input, applicants_state],
+        inputs=[first_name_input, last_name_input, gpa_input, essay_input, hours_input, applicants_state],
         outputs=[
             applicants_state, input_status,
-            name_input, gpa_input, essay_input, hours_input,
+            first_name_input, last_name_input, gpa_input, essay_input, hours_input,
             applicant_table, top_n_input, sort_button
         ]
     )
