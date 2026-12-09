@@ -23,7 +23,7 @@ However, memory addresses and the tree diagram of Merge Sort will not be display
 
 The output region will have the Top N scholarship candidates and the full ranking of all applicants, including their corresponding score breakdowns.
 
-##Steps to Run
+**Steps to Run
 
 1. Download or clone the GitHub repository.
 2. Make sure Python is installed on your computer.
@@ -32,7 +32,7 @@ The output region will have the Top N scholarship candidates and the full rankin
 5. Run the application using `python app.py`.
 6. Open the local URL provided in the terminal to access the Gradio application.
 
-##Testing & Verification
+**Testing & Verification
 One specific edge case is the inputs of duplicated entries, but with different capitalization. As seen in the recording, "Alice", "alice", and "ALICE" share the same statistics but are each unique as the names are different due to capitalization. To fix this, I
 implemented the casefold function, rather than lower function as special characters will also be flagged when trying to be put into the entry. However, if there are people with the same name and different scores, then this will cause the algorithm to discard the 
 applicant. This is fixed using a last name addition to deal with this situation.
